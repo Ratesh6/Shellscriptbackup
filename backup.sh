@@ -17,26 +17,6 @@ RECENT_DURATION=""
 FILES=()
 MAX_BACKUPS=5
 
-# === Help menu ===
-show_help() {
-  cat << EOF
-Usage: ./backup.sh [OPTIONS] [FILES]
-
-Options:
-  --compress           Compress backup into a .tar.gz archive
-  --remote             Upload backup to remote server (set in config.sh)
-  --recent [Xd/Xh]     Backup files modified in last X days/hours
-  --no-log             Disable logging
-  --help               Show this help menu
-
-Examples:
-  ./backup.sh file1.txt file2.pdf
-  ./backup.sh --compress file.txt
-  ./backup.sh --recent 1d
-  ./backup.sh --remote file.txt
-EOF
-}
-
 # === Parse arguments ===
 while [[ "$1" != "" ]]; do
   case $1 in
